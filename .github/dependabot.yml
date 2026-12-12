@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directories:
+      - "/Projects/New_Imagine_Print"
+      - "/Projects/Silly_GIF"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 2
+    ignore:
+      # Silly_GIF uses the v1 API, which MoviePy v2 removed.
+      - dependency-name: "moviepy"
+        update-types: ["version-update:semver-major"]

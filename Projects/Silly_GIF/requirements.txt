@@ -1,0 +1,2 @@
+# The script imports moviepy.editor, which is only available in MoviePy v1.
+moviepy==1.0.3
