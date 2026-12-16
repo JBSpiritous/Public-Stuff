@@ -1,6 +1,12 @@
-# public-stuff
+# Public-Stuff
 
-This is my simply my public repo of code i have wrote be it finished or incomplete/seeking help resolving. So enjoy my stuff.
+A public collection of personal code and experiments, including work in progress.
+
+## Start here
+
+- [Browse the project inventory](VERSION_TIMELINE.md#folder-4) for project folders and their histories.
+- [Find a branch or pinned revision](VERSION_TIMELINE.md#branch-directory).
+- **Ready to run:** This is a mixed collection. Check the individual project before assuming it has a supported entry point, tests, or a release.
 
 ## Repository timeline
 
