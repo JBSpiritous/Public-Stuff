@@ -10,3 +10,11 @@
 *.kdbx
 id_rsa
 id_ed25519
+
+# Local credentials and Python caches
+*.ppk
+*.jks
+credentials.json
+__pycache__/
+*.py[cod]
+.venv/
