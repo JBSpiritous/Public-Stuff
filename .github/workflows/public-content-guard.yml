@@ -23,8 +23,8 @@ jobs:
           import subprocess
           from pathlib import PurePosixPath
           
-          blocked_extensions = {".pem", ".key", ".p12", ".pfx", ".kdbx"}
-          blocked_names = {"id_rsa", "id_ed25519", ".env"}
+          blocked_extensions = {".pem", ".key", ".p12", ".pfx", ".kdbx", ".ppk", ".jks"}
+          blocked_names = {"id_rsa", "id_ed25519", ".env", "credentials.json"}
           allowed_examples = {".env.example", ".env.sample"}
           tracked = subprocess.check_output(["git", "ls-files", "-z"])
           count = 0
