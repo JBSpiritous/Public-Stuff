@@ -1,0 +1,44 @@
+name: Public content guard
+on:
+  pull_request:
+    branches: [Public-Primary]
+  push:
+    branches: [Public-Primary]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-public-paths:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out without keeping credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check tracked names without printing matches
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          from pathlib import PurePosixPath
+          
+          blocked_extensions = {".pem", ".key", ".p12", ".pfx", ".kdbx"}
+          blocked_names = {"id_rsa", "id_ed25519", ".env"}
+          allowed_examples = {".env.example", ".env.sample"}
+          tracked = subprocess.check_output(["git", "ls-files", "-z"])
+          count = 0
+          for raw in tracked.split(b"\0"):
+              if not raw:
+                  continue
+              path = PurePosixPath(os.fsdecode(raw))
+              name = path.name.lower()
+              if name in allowed_examples:
+                  continue
+              if name in blocked_names or name.startswith(".env.") or path.suffix.lower() in blocked_extensions:
+                  count += 1
+          if count:
+              print(f"Found {count} tracked path(s) matching private-artifact names. Review the Git diff locally.")
+              raise SystemExit(1)
+          print("Tracked names passed the public-content guard. File contents were not scanned.")
+          PY
